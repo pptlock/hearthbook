@@ -3,7 +3,7 @@ import { desc, eq } from "drizzle-orm";
 import { ensureSchema, getDb } from "@/db";
 import { books, bookmarks, listBooks, lists, readingSessions } from "@/db/schema";
 import { requireOwner } from "@/lib/auth-guard";
-import { AppNav } from "@/components/AppNav";
+import { AppShell } from "@/components/AppShell";
 import { BookDetailClient } from "@/components/BookDetailClient";
 
 export const dynamic = "force-dynamic";
@@ -37,17 +37,14 @@ export default async function BookDetailPage({
   ]);
 
   return (
-    <div className="min-h-screen flex flex-col">
-      <AppNav active="shelf" />
-      <main className="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-8">
-        <BookDetailClient
-          book={book}
-          bookmarks={bookBookmarks}
-          sessions={bookSessions}
-          allLists={allLists}
-          memberListIds={memberships.map((m) => m.listId)}
-        />
-      </main>
-    </div>
+    <AppShell>
+      <BookDetailClient
+        book={book}
+        bookmarks={bookBookmarks}
+        sessions={bookSessions}
+        allLists={allLists}
+        memberListIds={memberships.map((m) => m.listId)}
+      />
+    </AppShell>
   );
 }

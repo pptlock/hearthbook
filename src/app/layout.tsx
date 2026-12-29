@@ -21,8 +21,8 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Hearthbook — Personal Reading Sanctuary",
-  description: "Private personal bookshelf, chapter bookmarks, and reading journal.",
+  title: "Hearthbook",
+  description: "Personal reading library and journal.",
   robots: {
     index: false,
     follow: false,
@@ -46,7 +46,7 @@ export default function RootLayout({
       lang="en"
       className={`${fraunces.variable} ${jakarta.variable} ${jetbrainsMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-[#FAF6F0] text-[#2C221E] font-sans selection:bg-[#E8C5B0] selection:text-[#2C221E]">
+      <body className="min-h-full bg-[#F7F3EC] text-[#1F1A17] font-sans selection:bg-[#E7C6B5] selection:text-[#1F1A17]">
         {children}
       </body>
     </html>

@@ -2,7 +2,7 @@ import { desc } from "drizzle-orm";
 import { ensureSchema, getDb } from "@/db";
 import { books, listBooks, lists } from "@/db/schema";
 import { requireOwner } from "@/lib/auth-guard";
-import { AppNav } from "@/components/AppNav";
+import { AppShell } from "@/components/AppShell";
 import { ListsClient, type ListSummary } from "@/components/ListsClient";
 
 export const dynamic = "force-dynamic";
@@ -32,19 +32,18 @@ export default async function ListsPage() {
   });
 
   return (
-    <div className="min-h-screen flex flex-col">
-      <AppNav active="lists" />
-      <main className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8">
-        <div className="mb-6">
-          <h1 className="font-serif text-3xl font-bold text-[#2C221E] tracking-tight">
+    <AppShell>
+      <div className="space-y-6">
+        <div className="pb-5 border-b border-[#E2D9CB]">
+          <h1 className="font-serif text-3xl font-semibold text-[#1F1A17] tracking-tight">
             Book Lists
           </h1>
-          <p className="text-sm text-[#6E5D53] mt-1">
+          <p className="text-sm text-[#6B5E54] mt-1">
             Curate personal collections by mood, theme, or reading goals.
           </p>
         </div>
         <ListsClient lists={summaries} />
-      </main>
-    </div>
+      </div>
+    </AppShell>
   );
 }

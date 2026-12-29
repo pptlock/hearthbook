@@ -1,5 +1,5 @@
 import { requireOwner } from "@/lib/auth-guard";
-import { AppNav } from "@/components/AppNav";
+import { AppShell } from "@/components/AppShell";
 import { SearchClient } from "@/components/SearchClient";
 
 export const dynamic = "force-dynamic";
@@ -8,19 +8,18 @@ export default async function SearchPage() {
   await requireOwner();
 
   return (
-    <div className="min-h-screen flex flex-col">
-      <AppNav active="search" />
-      <main className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8">
-        <div className="mb-6">
-          <h1 className="font-serif text-3xl font-bold text-[#2C221E] tracking-tight">
-            Find Books
+    <AppShell>
+      <div className="space-y-6">
+        <div className="pb-5 border-b border-[#E2D9CB]">
+          <h1 className="font-serif text-3xl font-semibold text-[#1F1A17] tracking-tight">
+            Find &amp; Add Books
           </h1>
-          <p className="text-sm text-[#6E5D53] mt-1">
+          <p className="text-sm text-[#6B5E54] mt-1">
             Search live across Google Books &amp; Open Library, or add your own custom edition.
           </p>
         </div>
         <SearchClient />
-      </main>
-    </div>
+      </div>
+    </AppShell>
   );
 }
