@@ -36,17 +36,34 @@ export default async function LoginPage({
         </p>
 
         {error && (
-          <div className="mb-5 rounded-xl border border-[#B45335]/30 bg-[#B45335]/10 px-4 py-3 text-sm text-[#8F3A22]">
-            {error === "AccessDenied"
-              ? "Access denied: That Google account is not authorized to access this library."
-              : "Sign-in could not be completed. Please try again with the owner account."}
+          <div className="mb-5 rounded-xl border border-[#B45335]/30 bg-[#B45335]/10 px-4 py-3 text-sm text-[#8F3A22] space-y-1">
+            {error === "AccessDenied" ? (
+              <p>
+                Access denied: That Google account does not match{" "}
+                <code className="text-xs font-mono">ALLOWED_EMAIL</code>. Click below to
+                choose your owner Google account.
+              </p>
+            ) : error === "Configuration" ? (
+              <p>
+                Server auth configuration error. Check{" "}
+                <code className="text-xs font-mono">AUTH_SECRET</code>,{" "}
+                <code className="text-xs font-mono">AUTH_GOOGLE_ID</code>,{" "}
+                <code className="text-xs font-mono">AUTH_GOOGLE_SECRET</code>, and{" "}
+                <code className="text-xs font-mono">ALLOWED_EMAIL</code> in Vercel.
+              </p>
+            ) : (
+              <p>
+                Sign-in could not be completed ({error}). Please choose your owner Google
+                account and try again.
+              </p>
+            )}
           </div>
         )}
 
         <form
           action={async () => {
             "use server";
-            await signIn("google", { redirectTo: "/" });
+            await signIn("google", { redirectTo: "/" }, { prompt: "select_account" });
           }}
         >
           <button
@@ -59,7 +76,7 @@ export default async function LoginPage({
                 d="M21.35 11.1h-9.17v2.73h6.51c-.33 3.81-3.5 5.44-6.5 5.44C8.36 19.27 5 16.25 5 12c0-4.1 3.2-7.27 7.2-7.27 3.09 0 4.9 1.97 4.9 1.97L19 4.72S16.56 2 12.1 2C6.42 2 2.03 6.8 2.03 12c0 5.05 4.13 10 10.22 10 5.35 0 9.25-3.67 9.25-9.09 0-1.15-.15-1.81-.15-1.81Z"
               />
             </svg>
-            Sign in with Google
+            Choose Google Account to Sign In
           </button>
         </form>
 
