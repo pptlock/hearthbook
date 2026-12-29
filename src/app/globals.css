@@ -1,26 +1,115 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-serif), Georgia, Cambria, serif;
+  --font-mono: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+:root {
+  --bg-parchment: #FAF6F0;
+  --bg-ivory: #FFFDF9;
+  --bg-linen: #F3ECE1;
+  --border-kraft: #E4D9C8;
+  --ink-espresso: #2C221E;
+  --ink-taupe: #6E5D53;
+  --accent-terracotta: #B45335;
+  --accent-sage: #4F6F58;
+  --accent-ochre: #C68B33;
+  --accent-plum: #7A5C75;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--bg-parchment);
+  color: var(--ink-espresso);
+}
+
+/* Cozy Rich Text Editor & Rendered Notes */
+.hearth-prose {
+  color: var(--ink-espresso);
+  line-height: 1.75;
+}
+
+.hearth-prose h1 {
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.25;
+  margin-top: 1.25rem;
+  margin-bottom: 0.65rem;
+  color: #241B17;
+}
+
+.hearth-prose h2 {
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: 1.375rem;
+  font-weight: 600;
+  line-height: 1.3;
+  margin-top: 1.1rem;
+  margin-bottom: 0.5rem;
+  color: #241B17;
+}
+
+.hearth-prose h3 {
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.35;
+  margin-top: 0.9rem;
+  margin-bottom: 0.4rem;
+  color: #3B2E28;
+}
+
+.hearth-prose p {
+  margin-bottom: 0.75rem;
+}
+
+.hearth-prose p:last-child {
+  margin-bottom: 0;
+}
+
+.hearth-prose ul {
+  list-style-type: disc;
+  padding-left: 1.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.hearth-prose ol {
+  list-style-type: decimal;
+  padding-left: 1.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.hearth-prose li {
+  margin-bottom: 0.25rem;
+}
+
+.hearth-prose blockquote {
+  border-left: 3px solid #C97B4B;
+  background-color: #F6EFE5;
+  padding: 0.65rem 1rem;
+  margin: 0.85rem 0;
+  border-radius: 0 0.5rem 0.5rem 0;
+  color: #4D3F37;
+  font-style: italic;
+}
+
+.hearth-prose mark {
+  background-color: #F7E09E;
+  color: #2C221E;
+  padding: 0.05rem 0.25rem;
+  border-radius: 0.25rem;
+}
+
+/* TipTap placeholder */
+.tiptap p.is-editor-empty:first-child::before {
+  color: #A39286;
+  content: attr(data-placeholder);
+  float: left;
+  height: 0;
+  pointer-events: none;
+}
+
+.tiptap:focus {
+  outline: none;
 }
